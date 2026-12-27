@@ -3,9 +3,9 @@ import pandas as pd
 
 def clean_text(text):
     text = str(text).lower()
-    text = re.sub(r"https?://\\S+|www\\.\\S+", " ", text)
-    text = re.sub(r"[^a-zàâçéèêëîïôûùüÿñæœ\\s]", " ", text)
-    return re.sub(r"\\s+", " ", text).strip()
+    text = re.sub(r"https?://\S+|www\.\S+", " ", text)
+    text = re.sub(r"[^a-zàâçéèêëîïôûùüÿñæœ\s]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 def prepare_reviews(df):
     if not {"review","sentiment"}.issubset(df.columns):
